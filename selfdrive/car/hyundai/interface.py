@@ -96,7 +96,8 @@ class CarInterface(CarInterfaceBase):
         ret.longitudinalTuning.kiV = [0.0]
       ret.experimentalLongitudinalAvailable = candidate not in (UNSUPPORTED_LONGITUDINAL_CAR | CAMERA_SCC_CAR)
     ret.openpilotLongitudinalControl = experimental_long and ret.experimentalLongitudinalAvailable
-    ret.pcmCruise = not ret.openpilotLongitudinalControl
+    ret.openpilotLongitudinalControl = True
+    ret.pcmCruise = not ret.openpilotLongitudinalControl  # TODO: This should be True, this will spam the bus w/ +/- commands
 
     ret.stoppingControl = True
     ret.startingState = True
